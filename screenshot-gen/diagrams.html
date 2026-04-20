@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Architecture Diagrams</title>
+    <!-- Use a specific version of mermaid to ensure stability -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'default',
+            securityLevel: 'loose'
+        });
+    </script>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: white; margin: 0; padding: 20px; }
+        .diagram-container { display: inline-block; padding: 20px; background: white; margin-bottom: 50px; border: 1px solid transparent; }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- 3.1 System Architecture Overview -->
+    <div id="diagram-3.1" class="diagram-container">
+        <h2>Figure 3.1 System Architecture Overview</h2>
+        <div class="mermaid">
+            flowchart TD
+                Client["Client Layer\n(React.js & Tailwind CSS)"] -->|API Requests\n(HTTPS/JWT)| Gateway["API Gateway / Controller\n(Node.js & Express)"]
+                Gateway -->|Authentication| Auth["Auth Service\n(JWT & bcrypt)"]
+                Gateway -->|Quiz Logic| Quiz["Flashcard Engine"]
+                Gateway -->|Leaderboard| Score["Ranking Service"]
+                
+                Quiz -->|Session Data| AI["AI Suggestion Module\n(Python Flask & Gemini API)"]
+                
+                Gateway -->|CRUD Operations| DB[("Database\n(MongoDB)")]
+                Auth -.-> DB
+                Quiz -.-> DB
+                Score -.-> DB
+                AI -.-> DB
+        </div>
+    </div>
+
+    <!-- 3.2 User Registration and Login Flow -->
+    <div id="diagram-3.2" class="diagram-container">
+        <h2>Figure 3.2 User Registration and Login Flow</h2>
+        <div class="mermaid">
+            flowchart TD
+                Start([User accesses App]) --> Choice{Has Account?}
+                Choice -->|No| Register[Enter Name, Email, Password]
+                Register --> Hash[Hash Password via bcrypt]
+                Hash --> Save[(Save to DB)]
+                Save --> SendToken[Generate & Return JWT]
+                
+                Choice -->|Yes| Login[Enter Email & Password]
+                Login --> Verify{Credentials Valid?}
+                Verify -->|No| Error[Show Invalid Credentials Error]
+                Error --> Login
+                Verify -->|Yes| SendToken
+                
+                SendToken --> Dashboard([Access Protected Dashboard])
+        </div>
+    </div>
+
+    <!-- 3.3 Flashcard Quiz Session Flow Diagram -->
+    <div id="diagram-3.3" class="diagram-container">
+        <h2>Figure 3.3 Flashcard Quiz Session Flow Diagram</h2>
+        <div class="mermaid">
+            flowchart TD
+                Init([Select Subject & Start]) --> Fetch[(Fetch Flashcards)]
+                Fetch --> BeginLoop{Remaining Cards?}
+                
+                BeginLoop -->|Yes| DisplayCard[Display Flashcard]
+                DisplayCard --> Timer[Start 15-Second Timer]
+                
+                Timer --> Response{User Action}
+                Response -->|I Knew It| ScoreUp[Increment Score]
+                Response -->|I Missed It| MarkFailed[Mark for Review]
+                Response -->|Timeout| MarkFailed
+                
+                ScoreUp --> Next[Next Flashcard]
+                MarkFailed --> Next
+                Next --> BeginLoop
+                
+                BeginLoop -->|No| AIRes[Submit Session to AI Module]
+                AIRes --> Results([Show Results & Suggestions])
+        </div>
+    </div>
+
+    <!-- 3.4 AI Suggestion Module Pipeline -->
+    <div id="diagram-3.4" class="diagram-container">
+        <h2>Figure 3.4 AI Suggestion Module Pipeline</h2>
+        <div class="mermaid">
+            flowchart LR
+                Input[Raw Session Data:\nMissed Topics] --> Parser[Stage 1:\nPerformance Parser]
+                Parser -->|Aggregated Misses| Gen[Stage 2:\nNLP Context Generator]
+                Gen -->|Prompt Payload| API(("External API\n(Gemini)"))
+                API -->|AI Insights| formatter[Stage 3:\nFormat & Sanitize Output]
+                formatter --> UI([Display Actionable Feedback])
+        </div>
+    </div>
+
+    <!-- 3.5 Entity-Relationship Diagram -->
+    <div id="diagram-3.5" class="diagram-container">
+        <h2>Figure 3.5 Entity-Relationship Diagram</h2>
+        <div class="mermaid">
+            erDiagram
+                USER ||--o{ SCORE : achieves
+                USER {
+                    string _id PK
+                    string username
+                    string email
+                    string passwordHash
+                }
+                SCORE ||--o{ FLASHCARD : based_on
+                SCORE {
+                    string _id PK
+                    string userId FK
+                    string subject
+                    int score
+                    int total
+                }
+                FLASHCARD {
+                    string subject
+                    string question
+                    string answer
+                }
+        </div>
+    </div>
+
+</body>
+</html>

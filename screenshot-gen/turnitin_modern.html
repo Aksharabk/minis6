@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnitin Integrity Overview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; color: #333; background: white; }
+        .turnitin-logo { font-size: 24px; font-weight: bold; color: #005f73; display: flex; align-items: center; letter-spacing: -0.5px; }
+        .turnitin-icon { width: 24px; height: 24px; background: #00a4e4; margin-right: 8px; border-radius: 4px; display: inline-block; position: relative; overflow: hidden; }
+        .turnitin-icon::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border: 2px solid white; border-top: none; border-right: none; }
+        .header-text { font-size: 12px; color: #666; }
+        .huge-percent { font-size: 42px; font-weight: 800; font-family: system-ui, -apple-system, sans-serif; letter-spacing: -1px; }
+        .title-text { font-size: 34px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; letter-spacing: -1px; }
+        .subtitle { font-size: 14px; color: #666; margin-top: 5px; margin-bottom: 30px; font-family: system-ui, -apple-system, sans-serif; }
+        .section-title { font-size: 20px; font-weight: 600; margin-bottom: 15px; color: #222; font-family: system-ui, -apple-system, sans-serif; }
+        
+        .match-badge { width: 20px; height: 20px; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-size: 11px; margin-right: 10px; font-weight: bold; }
+        .bg-red-500 { background-color: #ef4444; color: white; }
+        .bg-orange-500 { background-color: #f97316; color: white; }
+        .bg-yellow-400 { background-color: #facc15; color: white; }
+        .bg-green-500 { background-color: #22c55e; color: white; }
+        
+        .blue-box { background-color: #dbeafe; border-radius: 12px; padding: 25px; color: #1e3a8a; font-size: 13px; line-height: 1.5; }
+        .divider { height: 1px; background-color: #e5e7eb; margin: 30px 0; }
+        
+        .match-item { margin-bottom: 20px; }
+        .match-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; }
+        .match-desc { font-size: 13px; color: #666; margin-left: 30px; margin-top: 2px; }
+        
+        .source-item { display: flex; align-items: center; font-size: 14px; margin-bottom: 15px; }
+        .source-pct { width: 30px; color: #444; }
+        .source-icon { margin-right: 10px; opacity: 0.7; }
+    </style>
+</head>
+<body class="w-[1000px] h-[750px]">
+    
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-10">
+        <div class="flex items-center space-x-6">
+            <div class="turnitin-logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="mr-2">
+                    <rect width="24" height="24" rx="4" fill="#00A4E4"/>
+                    <path d="M16 8v8h-4v-6H8V8h8z" fill="white"/>
+                    <path d="M12 16H8v-2h4v2z" fill="white"/>
+                </svg>
+                turnitin
+            </div>
+            <div class="header-text">Page 1 of 51 - Integrity Overview</div>
+        </div>
+        <div class="header-text">Submission ID trn:oid:::4921:183749201</div>
+    </div>
+
+    <!-- Title -->
+    <div class="flex items-baseline space-x-4">
+        <span class="huge-percent">6%</span>
+        <span class="title-text">Overall Similarity</span>
+    </div>
+    <div class="subtitle">The combined total of all matches, including overlapping sources, for each database.</div>
+
+    <div class="flex mt-8 gap-x-12">
+        <!-- Match Groups -->
+        <div class="w-1/2">
+            <h2 class="section-title">Match Groups</h2>
+            
+            <div class="match-item">
+                <div class="match-title">
+                    <div class="match-badge bg-red-500">14</div>
+                    <span>14 Not Cited or Quoted 6%</span>
+                </div>
+                <div class="match-desc">Matches with neither in-text citation nor quotation marks</div>
+            </div>
+            
+            <div class="match-item">
+                <div class="match-title">
+                    <div class="match-badge bg-orange-500">&quot;</div>
+                    <span>0 Missing Quotations 0%</span>
+                </div>
+                <div class="match-desc">Matches that are still very similar to source material</div>
+            </div>
+            
+            <div class="match-item">
+                <div class="match-title">
+                    <div class="match-badge bg-yellow-400">≡</div>
+                    <span>0 Missing Citation 0%</span>
+                </div>
+                <div class="match-desc">Matches that have quotation marks, but no in-text citation</div>
+            </div>
+            
+            <div class="match-item">
+                <div class="match-title">
+                    <div class="match-badge bg-green-500">🏆</div>
+                    <span>0 Cited and Quoted 0%</span>
+                </div>
+                <div class="match-desc">Matches with in-text citation present, but no quotation marks</div>
+            </div>
+        </div>
+
+        <!-- Top Sources -->
+        <div class="w-1/2 ml-8">
+            <h2 class="section-title">Top Sources</h2>
+            
+            <div class="source-item">
+                <span class="source-pct">4%</span>
+                <span class="source-icon">🌐</span>
+                <span>Internet sources</span>
+            </div>
+            
+            <div class="source-item">
+                <span class="source-pct">1%</span>
+                <span class="source-icon">📖</span>
+                <span>Publications</span>
+            </div>
+            
+            <div class="source-item">
+                <span class="source-pct">1%</span>
+                <span class="source-icon">👤</span>
+                <span>Submitted works (Student Papers)</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Integrity Flags -->
+    <div class="flex gap-x-12">
+        <div class="w-1/2">
+            <h2 class="section-title">Integrity Flags</h2>
+            <div class="font-bold text-[14px]">0 Integrity Flags for Review</div>
+        </div>
+        
+        <div class="w-1/2 ml-8">
+            <div class="blue-box">
+                <p class="mb-4">Our system's algorithms look deeply at a document for any inconsistencies that would set it apart from a normal submission. If we notice something strange, we flag it for you to review.</p>
+                <p>A Flag is not necessarily an indicator of a problem. However, we'd recommend you focus your attention there for further review.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
